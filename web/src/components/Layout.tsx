@@ -11,7 +11,12 @@ export function StaffLayout() {
     <div className="shell">
       <header className="topbar">
         <span className="brand">{t('app.name')}</span>
-        <LanguageSwitch />
+        <div className="row topbar-actions">
+          {profile?.role === 'manager' && (
+            <NavLink to="/manager" className="topbar-link">{t('nav.managerArea')}</NavLink>
+          )}
+          <LanguageSwitch />
+        </div>
       </header>
       <DemoBanner />
       <main className="content">
@@ -22,7 +27,6 @@ export function StaffLayout() {
         <NavLink to="/scan">{t('nav.scan')}</NavLink>
         <NavLink to="/history">{t('nav.history')}</NavLink>
         <NavLink to="/settings">{t('nav.settings')}</NavLink>
-        {profile?.role === 'manager' && <NavLink to="/manager">{t('nav.managerArea')}</NavLink>}
       </nav>
     </div>
   )

@@ -137,3 +137,12 @@ table.compact th, table.compact td { font-size: .82rem; padding: .35rem .5rem; w
 .fc .fc-toolbar-title { font-size: 1.05rem; }
 .fc-scroller { overflow-x: auto !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Keep controls clear of the hosting badge Netlify pins to the bottom-right corner. */
+.topbar-actions { gap: .5rem; flex-wrap: nowrap; }
+.topbar-link { padding: .35rem .75rem; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--primary); font-weight: 600; white-space: nowrap; }
+@media (min-width: 700px) { .tabbar { padding-right: max(210px, env(safe-area-inset-right, 0px)); } }
+@media (max-width: 699px) {
+  .tabbar { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+  .content { padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px)); }
+}
