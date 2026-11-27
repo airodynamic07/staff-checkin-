@@ -146,3 +146,5 @@ table.compact th, table.compact td { font-size: .82rem; padding: .35rem .5rem; w
   .tabbar { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
   .content { padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px)); }
 }
+.badge.danger { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+.fc .far { box-shadow: 0 0 0 2px var(--danger); }

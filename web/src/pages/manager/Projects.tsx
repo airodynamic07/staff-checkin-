@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { listProjects, saveProject, type ProjectInput } from '../../lib/api'
 import { nextColor } from '../../lib/colors'
 import { errorMessage } from '../../lib/errors'
+import { getPosition } from '../../lib/geo'
 import type { Project } from '../../lib/types'
 
 type Draft = { id?: string; name: string; address: string; lat: string; lng: string; color: string }
@@ -23,6 +24,21 @@ export default function Projects() {
   const [showArchived, setShowArchived] = useState(false)
   const [draft, setDraft] = useState<Draft | null>(null)
   const [error, setError] = useState('')
+  const [locating, setLocating] = useState(false)
+  const [locateError, setLocateError] = useState('')
+
+  async function fillMyLocation() {
+    if (!draft) return
+    setLocating(true)
+    setLocateError('')
+    const pos = await getPosition(15000)
+    setLocating(false)
+    if (!pos) {
+      setLocateError(t('projects.locationFailed'))
+      return
+    }
+    setDraft((d) => (d ? { ...d, lat: pos.lat.toFixed(6), lng: pos.lng.toFixed(6) } : d))
+  }
 
   const load = useCallback(() => {
     listProjects(true).then(setProjects).catch((e) => setError(errorMessage(t, e)))
@@ -74,6 +90,13 @@ export default function Projects() {
           <h2 style={{ margin: 0 }}>{t(draft.id ? 'projects.edit' : 'projects.add')}</h2>
           <label>{t('projects.name')}<input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} required /></label>
           <label>{t('projects.address')}<input value={draft.address} onChange={(e) => setDraft({ ...draft, address: e.target.value })} /></label>
+          <p className="muted" style={{ margin: 0 }}>{t('projects.locationHint')}</p>
+          <div className="row">
+            <button type="button" onClick={() => void fillMyLocation()} disabled={locating}>
+              📍 {locating ? t('projects.locating') : t('projects.useMyLocation')}
+            </button>
+            {locateError && <span className="error">{locateError}</span>}
+          </div>
           <div className="row">
             <label style={{ flex: 1 }}>{t('projects.lat')}<input inputMode="decimal" value={draft.lat} onChange={(e) => setDraft({ ...draft, lat: e.target.value })} /></label>
             <label style={{ flex: 1 }}>{t('projects.lng')}<input inputMode="decimal" value={draft.lng} onChange={(e) => setDraft({ ...draft, lng: e.target.value })} /></label>
@@ -93,7 +116,10 @@ export default function Projects() {
             <span className="dot" style={{ background: p.color }} />
             <div className="stack" style={{ gap: '.1rem' }}>
               <strong>{p.name} {p.archived && <span className="badge">{t('projects.archived')}</span>}</strong>
-              <span className="muted">{t('projects.code')}: {p.code}{p.address ? ` · ${p.address}` : ''}</span>
+              <span className="muted">
+                {t('projects.code')}: {p.code}{p.address ? ` · ${p.address}` : ''}
+                {p.lat == null ? <> · <span className="badge">📍 {t('projects.noLocation')}</span></> : ''}
+              </span>
             </div>
             <span className="spacer" />
             {!p.archived && <Link to={`/manager/projects/${p.id}/qr`}><button>{t('projects.printQr')}</button></Link>}

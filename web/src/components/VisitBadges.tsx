@@ -1,8 +1,15 @@
 import { useTranslation } from 'react-i18next'
-import type { Visit } from '../lib/types'
+import { locationFlag } from '../lib/location'
+import type { Visit, VisitWithProject } from '../lib/types'
 
-export function VisitBadges({ visit }: { visit: Visit }) {
+function formatMeters(m: number): string {
+  return m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m} m`
+}
+
+/** Status labels for a visit. `showLocation` adds the manager-only location check. */
+export function VisitBadges({ visit, showLocation = false }: { visit: Visit | VisitWithProject; showLocation?: boolean }) {
   const { t } = useTranslation()
+  const flag = showLocation && 'project' in visit ? locationFlag(visit) : null
   return (
     <>
       {visit.auto_closed && (
@@ -12,6 +19,10 @@ export function VisitBadges({ visit }: { visit: Visit }) {
         </span>
       )}
       {!visit.auto_closed && visit.edited_at && <span className="badge ok">{t('visit.edited')}</span>}
+      {flag?.kind === 'far' && flag.meters != null && (
+        <span className="badge danger">⚠ {t('visit.far', { distance: formatMeters(flag.meters) })}</span>
+      )}
+      {flag?.kind === 'no_gps' && <span className="badge danger">⚠ {t('visit.noGps')}</span>}
     </>
   )
 }

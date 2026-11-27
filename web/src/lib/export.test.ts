@@ -8,8 +8,16 @@ it('builds one translated header row and one row per visit', async () => {
   const rows = buildExportRows([
     makeVisit({ work_done: 'Bathroom', in_lat: 13.75, in_lng: 100.5, auto_closed: 'end_of_day' }),
   ], 'en')
-  expect(rows[0]).toEqual(['Date', 'Staff', 'Project', 'Check-in', 'Check-out', 'Hours', 'Task', 'Work done', 'Auto-closed', 'GPS in', 'GPS out'])
-  expect(rows[1]).toEqual(['2026-10-19', 'สมชาย', 'Site A', '08:00', '15:05', '7.08', 'Install tiles', 'Bathroom', 'Auto-closed at end of day', '13.75,100.5', ''])
+  expect(rows[0]).toEqual(['Date', 'Staff', 'Project', 'Check-in', 'Check-out', 'Hours', 'Task', 'Work done', 'Auto-closed', 'GPS in', 'GPS out', 'Distance from site (m)', 'Location check'])
+  expect(rows[1]).toEqual(['2026-10-19', 'สมชาย', 'Site A', '08:00', '15:05', '7.08', 'Install tiles', 'Bathroom', 'Auto-closed at end of day', '13.75,100.5', '', '', ''])
+})
+
+it('reports distance and a far-from-site warning', async () => {
+  await i18n.changeLanguage('en')
+  const project = { ...makeVisit().project, lat: 13.7383, lng: 100.5622 }
+  const [, row] = buildExportRows([makeVisit({ project, in_lat: 13.7563, in_lng: 100.5018, out_lat: 13.7563, out_lng: 100.5018 })], 'en')
+  expect(Number(row[11])).toBeGreaterThan(6000)
+  expect(row[12]).toBe('Far from site')
 })
 
 it('dates a midnight-crossing visit by check-in and shows full check-out date', async () => {

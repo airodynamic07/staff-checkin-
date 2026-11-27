@@ -81,14 +81,15 @@
     "duration": "Duration",
     "gpsIn": "GPS at check-in",
     "gpsOut": "GPS at check-out",
-    "noGps": "no location",
+    "noGps": "No GPS location",
     "map": "Map",
     "edited": "Edited by manager",
     "fixed": "fixed",
     "autoClosed": {
       "switched_project": "Auto-closed: checked in at another project",
       "end_of_day": "Auto-closed at end of day"
-    }
+    },
+    "far": "Far from site: {{distance}}"
   },
   "manager": {
     "onSiteEmpty": "Nobody is checked in right now.",
@@ -105,7 +106,10 @@
     "perPerson": "Per person",
     "grandTotal": "Total hours",
     "downloadXlsx": "Download Excel (.xlsx)",
-    "downloadCsv": "Download CSV"
+    "downloadCsv": "Download CSV",
+    "locationTitle": "Location problems in the last 7 days",
+    "locationHint": "Scans more than 300 m from the site, or without a phone location. Only sites with a saved location can be checked for distance.",
+    "locationEmpty": "No location problems."
   },
   "export": {
     "date": "Date",
@@ -118,7 +122,11 @@
     "work_done": "Work done",
     "auto_closed": "Auto-closed",
     "in_gps": "GPS in",
-    "out_gps": "GPS out"
+    "out_gps": "GPS out",
+    "distance_m": "Distance from site (m)",
+    "location": "Location check",
+    "far": "Far from site",
+    "no_gps": "No GPS location"
   },
   "projects": {
     "add": "Add project",
@@ -135,7 +143,12 @@
     "printQr": "Print QR code",
     "code": "Code",
     "print": "Print",
-    "qrCaption": "Scan to check in / out · สแกนเพื่อเข้า-ออกงาน"
+    "qrCaption": "Scan to check in / out · สแกนเพื่อเข้า-ออกงาน",
+    "useMyLocation": "Use my current location",
+    "locating": "Getting location…",
+    "locationFailed": "Could not get your location. Allow location for this site in your browser, or type the numbers.",
+    "locationHint": "Save the site location to flag check-ins more than 300 m away. Easiest: stand at the site and tap \"Use my current location\".",
+    "noLocation": "no location saved"
   },
   "people": {
     "invite": "Invite staff",

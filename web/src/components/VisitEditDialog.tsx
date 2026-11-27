@@ -66,7 +66,7 @@ export function VisitEditDialog({ visit, onSaved, onClose }: Props) {
           <span className="dot" style={{ background: visit.project.color }} />
           {visit.profile.full_name} · {visit.project.name}
         </h2>
-        <VisitBadges visit={visit} />
+        <VisitBadges visit={visit} showLocation />
         <label>
           {t('visit.checkIn')}
           <input type="datetime-local" value={checkIn} onChange={(e) => setCheckIn(e.target.value)} required />

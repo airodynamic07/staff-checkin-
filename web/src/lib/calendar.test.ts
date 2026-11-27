@@ -39,3 +39,14 @@ it('widens the visible hours to fit visits outside 06:00–22:00 Bangkok', async
   expect(visibleHours([{ ...base, check_in_at: '2026-10-19T16:30:00Z', check_out_at: '2026-10-19T16:50:00Z' }])).toEqual({ min: '00:00', max: '24:00' }) // 23:30
   expect(visibleHours([{ ...base, check_in_at: '2026-10-18T22:00:00Z', check_out_at: '2026-10-19T01:00:00Z' }])).toEqual({ min: '00:00', max: '24:00' }) // 05:00
 })
+
+it('marks visits far from the site', () => {
+  const site = { ...base.project, lat: 13.7383, lng: 100.5622 }
+  const [far, near] = toCalendarEvents([
+    { ...base, id: 'far', project: site, in_lat: 13.7563, in_lng: 100.5018, out_lat: 13.7563, out_lng: 100.5018 },
+    { ...base, id: 'near', project: site, in_lat: 13.7383, in_lng: 100.5622, out_lat: 13.7383, out_lng: 100.5622 },
+  ])
+  expect(far.classNames).toContain('far')
+  expect(String(far.title)).toMatch(/^⚠ /)
+  expect(near.classNames).not.toContain('far')
+})

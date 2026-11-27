@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { VisitBadges } from '../../components/VisitBadges'
 import { listOpenVisits, subscribeVisits } from '../../lib/api'
 import { errorMessage } from '../../lib/errors'
 import { durationMinutes, formatDuration, formatTime } from '../../lib/time'
@@ -43,6 +44,7 @@ export default function OnSite() {
                 <strong>{v.profile.full_name}</strong>
                 <span className="muted">{t('manager.since', { time: formatTime(v.check_in_at, lang) })}</span>
                 <span className="muted">· {formatDuration(durationMinutes(v, now))}</span>
+                <VisitBadges visit={v} showLocation />
                 <span className="spacer" />
                 <span>{v.task}</span>
               </li>

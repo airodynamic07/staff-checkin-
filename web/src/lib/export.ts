@@ -1,8 +1,9 @@
 import i18n from '../i18n'
+import { locationFlag } from './location'
 import { bangkokDate, durationMinutes, formatTime } from './time'
 import type { Lang, VisitFull } from './types'
 
-const COLUMNS = ['date', 'staff', 'project', 'check_in', 'check_out', 'hours', 'task', 'work_done', 'auto_closed', 'in_gps', 'out_gps'] as const
+const COLUMNS = ['date', 'staff', 'project', 'check_in', 'check_out', 'hours', 'task', 'work_done', 'auto_closed', 'in_gps', 'out_gps', 'distance_m', 'location'] as const
 
 function gps(lat: number | null, lng: number | null): string {
   return lat != null && lng != null ? `${lat},${lng}` : ''
@@ -30,6 +31,10 @@ export function buildExportRows(visits: VisitFull[], lang: Lang): string[][] {
       v.auto_closed ? t(`visit.autoClosed.${v.auto_closed}`) : '',
       gps(v.in_lat, v.in_lng),
       gps(v.out_lat, v.out_lng),
+      ...(() => {
+        const flag = locationFlag(v)
+        return [flag.meters == null ? '' : String(flag.meters), flag.kind ? t(`export.${flag.kind}`) : '']
+      })(),
     ]
   })
   return [header, ...rows]
