@@ -12,7 +12,7 @@ function v(id: string, inAt: string, outAt: string, auto: VisitWithProject['auto
   return {
     id, user_id: 'u', project_id: 'p', check_in_at: inAt, check_out_at: outAt, task: `task ${id}`, work_done: null,
     in_lat: null, in_lng: null, in_accuracy_m: null, out_lat: null, out_lng: null, out_accuracy_m: null,
-    auto_closed: auto, edited_by: null, edited_at: null, project: site,
+    auto_closed: auto, edited_by: null, edited_at: null, in_photo: null, out_photo: null, in_device: null, out_device: null, device_flag: null, project: site,
   }
 }
 

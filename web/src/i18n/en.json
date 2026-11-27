@@ -65,7 +65,10 @@
     "switchWarning": "This will check you out of {{project}}.",
     "gettingLocation": "Getting location…",
     "checkedIn": "Checked in at {{project}}.",
-    "checkedOut": "Checked out of {{project}}. You stayed {{duration}}."
+    "checkedOut": "Checked out of {{project}}. You stayed {{duration}}.",
+    "selfie": "Take a selfie (optional)",
+    "selfieRetake": "Retake selfie",
+    "selfieFailed": "The selfie could not be saved. Your check-in still counts."
   },
   "history": {
     "title": "My history",
@@ -89,7 +92,11 @@
       "switched_project": "Auto-closed: checked in at another project",
       "end_of_day": "Auto-closed at end of day"
     },
-    "far": "Far from site: {{distance}}"
+    "far": "Far from site: {{distance}}",
+    "newPhone": "Different phone than usual",
+    "sharedPhone": "Phone used by another person",
+    "photoIn": "Selfie at check-in",
+    "photoOut": "Selfie at check-out"
   },
   "manager": {
     "onSiteEmpty": "Nobody is checked in right now.",
@@ -126,7 +133,10 @@
     "distance_m": "Distance from site (m)",
     "location": "Location check",
     "far": "Far from site",
-    "no_gps": "No GPS location"
+    "no_gps": "No GPS location",
+    "device": "Phone check",
+    "new_phone": "Different phone than usual",
+    "shared_phone": "Phone used by another person"
   },
   "projects": {
     "add": "Add project",
@@ -163,7 +173,10 @@
     "inviteSent": "Invitation sent to {{email}}.",
     "you": "you",
     "deactivate": "Deactivate",
-    "activate": "Activate"
+    "activate": "Activate",
+    "resetPhone": "Reset phone",
+    "resetPhoneDone": "Phone reset. The next phone {{name}} uses becomes theirs.",
+    "phoneHint": "Each person’s first phone becomes theirs. Scans from another phone, or one phone used by two people on the same day, are flagged. Use Reset phone when someone gets a new phone."
   },
   "settings": {
     "title": "Settings",

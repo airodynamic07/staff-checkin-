@@ -148,3 +148,10 @@ table.compact th, table.compact td { font-size: .82rem; padding: .35rem .5rem; w
 }
 .badge.danger { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
 .fc .far { box-shadow: 0 0 0 2px var(--danger); }
+label.selfie { flex-direction: row; align-items: center; gap: .75rem; padding: .6rem .8rem; border: 1px dashed var(--border); border-radius: var(--radius); cursor: pointer; font-weight: 500; }
+label.selfie input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+label.selfie img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+label.selfie span[aria-hidden] { font-size: 1.6rem; }
+label.selfie:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.selfie-view { margin: 0; display: flex; flex-direction: column; gap: .25rem; font-size: .8rem; color: var(--muted); }
+.selfie-view img, .selfie-placeholder { width: 140px; height: 140px; object-fit: cover; border-radius: 10px; background: var(--bg); }

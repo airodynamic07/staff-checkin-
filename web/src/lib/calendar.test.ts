@@ -5,7 +5,7 @@ import type { VisitFull } from './types'
 const base: VisitFull = {
   id: 'v1', user_id: 'u', project_id: 'p', check_in_at: '2026-10-19T01:00:00Z', check_out_at: '2026-10-19T05:00:00Z',
   task: 'Install tiles', work_done: null, in_lat: null, in_lng: null, in_accuracy_m: null, out_lat: null, out_lng: null,
-  out_accuracy_m: null, auto_closed: null, edited_by: null, edited_at: null,
+  out_accuracy_m: null, auto_closed: null, edited_by: null, edited_at: null, in_photo: null, out_photo: null, in_device: null, out_device: null, device_flag: null,
   project: { id: 'p', code: 'sitea1', name: 'Site A', address: null, lat: null, lng: null, color: '#e11d48', archived: false },
   profile: { id: 'u', full_name: 'Somchai', role: 'staff', language: 'th', active: true },
 }

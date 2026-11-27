@@ -12,6 +12,7 @@ export function makeVisit(over: Partial<VisitFull> = {}): VisitFull {
     task: 'Install tiles', work_done: null,
     in_lat: null, in_lng: null, in_accuracy_m: null, out_lat: null, out_lng: null, out_accuracy_m: null,
     auto_closed: null, edited_by: null, edited_at: null,
+    in_photo: null, out_photo: null, in_device: null, out_device: null, device_flag: null,
     project: siteA, profile: somchai,
     ...over,
   }

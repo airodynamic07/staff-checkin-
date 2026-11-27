@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { updateVisit } from '../lib/api'
+import { selfieUrl, updateVisit } from '../lib/api'
 import { errorMessage } from '../lib/errors'
 import { fromBangkokInput, toBangkokInput } from '../lib/time'
 import type { VisitFull } from '../lib/types'
@@ -19,6 +19,20 @@ function GpsLink({ lat, lng, label }: { lat: number | null; lng: number | null; 
         <span className="muted">{t('visit.noGps')}</span>
       )}
     </div>
+  )
+}
+
+function Selfie({ path, label }: { path: string | null; label: string }) {
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    if (path) selfieUrl(path).then(setUrl).catch(() => setUrl(null))
+  }, [path])
+  if (!path) return null
+  return (
+    <figure className="selfie-view">
+      {url ? <img src={url} alt={label} /> : <div className="selfie-placeholder" />}
+      <figcaption>{label}</figcaption>
+    </figure>
   )
 }
 
@@ -83,6 +97,12 @@ export function VisitEditDialog({ visit, onSaved, onClose }: Props) {
           {t('visit.workDone')}
           <textarea value={workDone} onChange={(e) => setWorkDone(e.target.value)} />
         </label>
+        {(visit.in_photo || visit.out_photo) && (
+          <div className="row">
+            <Selfie path={visit.in_photo} label={t('visit.photoIn')} />
+            <Selfie path={visit.out_photo} label={t('visit.photoOut')} />
+          </div>
+        )}
         <GpsLink lat={visit.in_lat} lng={visit.in_lng} label={t('visit.gpsIn')} />
         <GpsLink lat={visit.out_lat} lng={visit.out_lng} label={t('visit.gpsOut')} />
         {error && <p className="error" role="alert">{error}</p>}

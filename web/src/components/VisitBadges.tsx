@@ -23,6 +23,8 @@ export function VisitBadges({ visit, showLocation = false }: { visit: Visit | Vi
         <span className="badge danger">⚠ {t('visit.far', { distance: formatMeters(flag.meters) })}</span>
       )}
       {flag?.kind === 'no_gps' && <span className="badge danger">⚠ {t('visit.noGps')}</span>}
+      {showLocation && visit.device_flag === 'new_phone' && <span className="badge danger">📱 {t('visit.newPhone')}</span>}
+      {showLocation && visit.device_flag === 'shared_phone' && <span className="badge danger">📱 {t('visit.sharedPhone')}</span>}
     </>
   )
 }

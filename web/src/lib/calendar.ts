@@ -5,14 +5,15 @@ import type { VisitWithProject } from './types'
 export function toCalendarEvents(visits: VisitWithProject[], now: Date = new Date()): EventInput[] {
   return visits.map((v) => {
     const far = locationFlag(v).kind === 'far'
+    const warn = far || v.device_flag != null
     return {
     id: v.id,
-    title: `${far ? '⚠ ' : ''}${v.project.name} · ${v.task}`,
+    title: `${warn ? '⚠ ' : ''}${v.project.name} · ${v.task}`,
     start: v.check_in_at,
     end: v.check_out_at ?? now.toISOString(),
     backgroundColor: v.project.color,
     borderColor: v.project.color,
-    classNames: [...(v.auto_closed && !v.edited_at ? ['flagged'] : []), ...(far ? ['far'] : [])],
+    classNames: [...(v.auto_closed && !v.edited_at ? ['flagged'] : []), ...(warn ? ['far'] : [])],
     }
   })
 }

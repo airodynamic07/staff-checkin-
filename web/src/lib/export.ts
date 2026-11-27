@@ -3,7 +3,7 @@ import { locationFlag } from './location'
 import { bangkokDate, durationMinutes, formatTime } from './time'
 import type { Lang, VisitFull } from './types'
 
-const COLUMNS = ['date', 'staff', 'project', 'check_in', 'check_out', 'hours', 'task', 'work_done', 'auto_closed', 'in_gps', 'out_gps', 'distance_m', 'location'] as const
+const COLUMNS = ['date', 'staff', 'project', 'check_in', 'check_out', 'hours', 'task', 'work_done', 'auto_closed', 'in_gps', 'out_gps', 'distance_m', 'location', 'device'] as const
 
 function gps(lat: number | null, lng: number | null): string {
   return lat != null && lng != null ? `${lat},${lng}` : ''
@@ -35,6 +35,7 @@ export function buildExportRows(visits: VisitFull[], lang: Lang): string[][] {
         const flag = locationFlag(v)
         return [flag.meters == null ? '' : String(flag.meters), flag.kind ? t(`export.${flag.kind}`) : '']
       })(),
+      v.device_flag ? t(`export.${v.device_flag}`) : '',
     ]
   })
   return [header, ...rows]

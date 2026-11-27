@@ -1,6 +1,7 @@
 // Every call the app makes to Supabase. Errors are thrown as ApiError with the
 // short code raised by the database functions (see supabase/migrations).
 import { IS_DEMO } from '../demo'
+import { getDeviceId } from './device'
 import { fetchAllPages } from './paging'
 import { bangkokMidnight, addDays } from './time'
 import { supabase } from './supabase'
@@ -60,7 +61,7 @@ export interface ScanInResult {
 
 export async function scanIn(code: string, task: string, pos: Position | null): Promise<ScanInResult> {
   const { data, error } = await supabase.rpc('scan_in', {
-    p_project_code: code, p_task: task, p_lat: pos?.lat ?? null, p_lng: pos?.lng ?? null, p_accuracy: pos?.accuracy ?? null,
+    p_project_code: code, p_task: task, p_lat: pos?.lat ?? null, p_lng: pos?.lng ?? null, p_accuracy: pos?.accuracy ?? null, p_device: getDeviceId(),
   })
   if (error) fail(error)
   return data as ScanInResult
@@ -69,6 +70,7 @@ export async function scanIn(code: string, task: string, pos: Position | null): 
 export async function scanOut(visitId: string, task: string, workDone: string, pos: Position | null): Promise<Visit> {
   const { data, error } = await supabase.rpc('scan_out', {
     p_visit_id: visitId, p_task: task, p_work_done: workDone, p_lat: pos?.lat ?? null, p_lng: pos?.lng ?? null, p_accuracy: pos?.accuracy ?? null,
+    p_device: getDeviceId(),
   })
   if (error) fail(error)
   return data as Visit
@@ -187,4 +189,23 @@ export async function inviteUser(email: string, full_name: string, role: 'staff'
     throw new ApiError(KNOWN.has(code) ? code : 'invite_failed')
   }
   return data
+}
+
+/** Upload a selfie for the visit's check-in or check-out. */
+export async function attachSelfie(visit: Visit, which: 'in' | 'out', photo: Blob): Promise<void> {
+  const path = `${visit.user_id}/${visit.id}-${which}.jpg`
+  const { error: upError } = await supabase.storage.from('selfies').upload(path, photo, { contentType: 'image/jpeg', upsert: false })
+  if (upError) fail(upError)
+  const { error } = await supabase.rpc('set_visit_photo', { p_visit_id: visit.id, p_which: which, p_path: path })
+  if (error) fail(error)
+}
+
+export async function selfieUrl(path: string): Promise<string | null> {
+  const { data } = await supabase.storage.from('selfies').createSignedUrl(path, 600)
+  return data?.signedUrl ?? null
+}
+
+export async function resetDevice(userId: string): Promise<void> {
+  const { error } = await supabase.rpc('reset_device', { p_user_id: userId })
+  if (error) fail(error)
 }

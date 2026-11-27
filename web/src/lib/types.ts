@@ -38,6 +38,11 @@ export interface Visit {
   auto_closed: AutoClosed
   edited_by: string | null
   edited_at: string | null
+  in_photo: string | null
+  out_photo: string | null
+  in_device: string | null
+  out_device: string | null
+  device_flag: null | 'new_phone' | 'shared_phone'
 }
 
 export type VisitWithProject = Visit & { project: Project }

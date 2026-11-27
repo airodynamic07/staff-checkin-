@@ -11,7 +11,7 @@ vi.mock('../lib/api', async (orig) => ({ ...(await orig<object>()), updateVisit:
 const visit: VisitFull = {
   id: 'v1', user_id: 'u', project_id: 'p', check_in_at: '2026-10-19T00:30:00Z', check_out_at: '2026-10-19T16:59:00Z',
   task: 'Install tiles', work_done: null, in_lat: 13.75, in_lng: 100.5, in_accuracy_m: 10, out_lat: null, out_lng: null,
-  out_accuracy_m: null, auto_closed: 'end_of_day', edited_by: null, edited_at: null,
+  out_accuracy_m: null, auto_closed: 'end_of_day', edited_by: null, edited_at: null, in_photo: null, out_photo: null, in_device: null, out_device: null, device_flag: null,
   project: { id: 'p', code: 'sitea1', name: 'Site A', address: null, lat: null, lng: null, color: '#f00', archived: false },
   profile: { id: 'u', full_name: 'Somchai', role: 'staff', language: 'th', active: true },
 }

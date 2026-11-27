@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { inviteUser, listProfiles, updateProfile } from '../../lib/api'
+import { inviteUser, listProfiles, resetDevice, updateProfile } from '../../lib/api'
 import { useAuth } from '../../lib/auth'
 import { errorMessage } from '../../lib/errors'
 import type { Profile, Role } from '../../lib/types'
@@ -70,10 +70,11 @@ export default function People() {
         {notice && <p className="notice" role="status">{notice}</p>}
       </form>
       {error && <p className="error" role="alert">{error}</p>}
+      <p className="muted" style={{ margin: 0 }}>{t('people.phoneHint')}</p>
       <div className="table-wrap">
         <table>
           <thead>
-            <tr><th>{t('people.name')}</th><th>{t('people.role')}</th><th>{t('people.active')}</th></tr>
+            <tr><th>{t('people.name')}</th><th>{t('people.role')}</th><th>{t('people.active')}</th><th>📱</th></tr>
           </thead>
           <tbody>
             {people.map((p) => {
@@ -90,6 +91,17 @@ export default function People() {
                   <td>
                     <button disabled={self} onClick={() => void change(p, { active: !p.active })}>
                       {t(p.active ? 'people.deactivate' : 'people.activate')}
+                    </button>
+                  </td>
+                  <td>
+                    <button
+                      onClick={() =>
+                        void resetDevice(p.id)
+                          .then(() => setNotice(t('people.resetPhoneDone', { name: p.full_name })))
+                          .catch((e) => setError(errorMessage(t, e)))
+                      }
+                    >
+                      {t('people.resetPhone')}
                     </button>
                   </td>
                 </tr>

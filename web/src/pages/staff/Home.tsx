@@ -5,6 +5,7 @@ import { VisitForm } from '../../components/VisitForm'
 import { getOpenVisit, scanOut } from '../../lib/api'
 import { errorMessage } from '../../lib/errors'
 import { getPosition } from '../../lib/geo'
+import { attachSelfie } from '../../lib/api'
 import { durationMinutes, formatDuration, formatTime } from '../../lib/time'
 import type { Lang, VisitWithProject } from '../../lib/types'
 import { useNow } from '../../lib/useNow'
@@ -46,9 +47,11 @@ export default function Home() {
             mode="out"
             project={open.project}
             initialTask={open.task}
-            onSubmit={async (task, workDone) => {
+            onSubmit={async (task, workDone, photo) => {
               const done = await scanOut(open.id, task, workDone ?? '', await getPosition())
-              setNotice(t('scan.checkedOut', { project: open.project.name, duration: formatDuration(durationMinutes(done)) }))
+              let message = t('scan.checkedOut', { project: open.project.name, duration: formatDuration(durationMinutes(done)) })
+              if (photo) await attachSelfie(done, 'out', photo).catch(() => (message += ' ' + t('scan.selfieFailed')))
+              setNotice(message)
               setCheckingOut(false)
               setOpen(null)
             }}

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { errorMessage } from '../lib/errors'
+import { compressPhoto } from '../lib/photo'
 import type { Project } from '../lib/types'
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
   project: Project
   initialTask?: string
   switchingFrom?: Project
-  onSubmit(task: string, workDone?: string): Promise<void>
+  onSubmit(task: string, workDone?: string, photo?: Blob): Promise<void>
 }
 
 export function VisitForm({ mode, project, initialTask = '', switchingFrom, onSubmit }: Props) {
@@ -17,13 +18,29 @@ export function VisitForm({ mode, project, initialTask = '', switchingFrom, onSu
   const [workDone, setWorkDone] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [photo, setPhoto] = useState<Blob | null>(null)
+  const [preview, setPreview] = useState('')
+
+  async function pickPhoto(file: File | undefined) {
+    if (!file) return
+    try {
+      const small = await compressPhoto(file)
+      setPhoto(small)
+      setPreview(URL.createObjectURL(small))
+    } catch {
+      setPhoto(file)
+      setPreview(URL.createObjectURL(file))
+    }
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault()
     setBusy(true)
     setError('')
     try {
-      await onSubmit(task.trim(), mode === 'out' ? workDone.trim() : undefined)
+      const done = mode === 'out' ? workDone.trim() : undefined
+      if (photo) await onSubmit(task.trim(), done, photo)
+      else await onSubmit(task.trim(), done)
     } catch (err) {
       setError(errorMessage(t, err))
     } finally {
@@ -48,6 +65,11 @@ export function VisitForm({ mode, project, initialTask = '', switchingFrom, onSu
           <textarea value={workDone} onChange={(e) => setWorkDone(e.target.value)} autoFocus />
         </label>
       )}
+      <label className="selfie">
+        <input type="file" accept="image/*" capture="user" onChange={(e) => void pickPhoto(e.target.files?.[0])} />
+        {preview ? <img src={preview} alt="" /> : <span aria-hidden="true">📷</span>}
+        <span>{preview ? t('scan.selfieRetake') : t('scan.selfie')}</span>
+      </label>
       {error && <p className="error" role="alert">{error}</p>}
       <button className="primary big" disabled={busy || task.trim() === ''}>
         {busy ? t('scan.gettingLocation') : t(mode === 'in' ? 'scan.checkIn' : 'scan.checkOut')}

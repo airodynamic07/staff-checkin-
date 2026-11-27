@@ -14,7 +14,7 @@ function visit(id: string, check_in_at: string, check_out_at: string | null): Vi
   return {
     id, user_id: 'u', project_id: 'p', check_in_at, check_out_at, task: 't', work_done: null,
     in_lat: null, in_lng: null, in_accuracy_m: null, out_lat: null, out_lng: null, out_accuracy_m: null,
-    auto_closed: null, edited_by: null, edited_at: null,
+    auto_closed: null, edited_by: null, edited_at: null, in_photo: null, out_photo: null, in_device: null, out_device: null, device_flag: null,
   }
 }
 
