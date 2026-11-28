@@ -22,7 +22,8 @@ Deno.serve(async (req) => {
   const url = Deno.env.get("SUPABASE_URL")!;
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  const appUrl = Deno.env.get("APP_URL") ?? "http://localhost:5173";
+  // Links in the email go back to the site the manager invited from.
+  const appUrl = Deno.env.get("APP_URL") ?? req.headers.get("origin") ?? "https://9crscan.netlify.app";
 
   const authHeader = req.headers.get("Authorization") ?? "";
   const caller = createClient(url, anonKey, { global: { headers: { Authorization: authHeader } } });
