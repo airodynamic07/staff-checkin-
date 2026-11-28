@@ -161,7 +161,7 @@
     "noLocation": "no location saved"
   },
   "people": {
-    "invite": "Invite staff",
+    "invite": "Add staff",
     "name": "Name",
     "email": "Email",
     "role": "Role",
@@ -170,13 +170,14 @@
       "staff": "Staff",
       "manager": "Manager"
     },
-    "inviteSent": "Invitation sent to {{email}}.",
+    "inviteSent": "Account created. Send {{email}} the website link and their password. They can change it in Settings.",
     "you": "you",
     "deactivate": "Deactivate",
     "activate": "Activate",
     "resetPhone": "Reset phone",
     "resetPhoneDone": "Phone reset. The next phone {{name}} uses becomes theirs.",
-    "phoneHint": "Each person’s first phone becomes theirs. Scans from another phone, or one phone used by two people on the same day, are flagged. Use Reset phone when someone gets a new phone."
+    "phoneHint": "Each person’s first phone becomes theirs. Scans from another phone, or one phone used by two people on the same day, are flagged. Use Reset phone when someone gets a new phone.",
+    "password": "Starting password (8+ characters)"
   },
   "settings": {
     "title": "Settings",
@@ -192,7 +193,10 @@
     "notifyOff": "Turn off notifications",
     "notifyEnabled": "Notifications are on for this phone ✓",
     "notifyDenied": "Notifications are blocked. Allow them for this site in your browser settings, then try again.",
-    "notifyUnsupported": "This browser cannot get notifications. On iPhone, install the app to the home screen first."
+    "notifyUnsupported": "This browser cannot get notifications. On iPhone, install the app to the home screen first.",
+    "passwordTitle": "Change password",
+    "newPassword": "New password (8+ characters)",
+    "passwordSaved": "Password changed ✓"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -206,8 +210,9 @@
     "not_manager": "Only managers can do this.",
     "bad_times": "Check-out must be after check-in.",
     "role_change_forbidden": "You cannot change this.",
-    "bad_request": "Please check the email and name.",
-    "invite_failed": "Could not send the invitation."
+    "bad_request": "Check the email, name and password (at least 8 characters).",
+    "invite_failed": "Could not send the invitation.",
+    "email_exists": "An account with this email already exists."
   },
   "demo": {
     "banner": "Demo with sample data. Nothing here is real, and changes stay in this browser.",

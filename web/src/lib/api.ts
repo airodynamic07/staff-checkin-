@@ -18,7 +18,7 @@ export class ApiError extends Error {
 
 const KNOWN = new Set([
   'inactive_user', 'unknown_project', 'archived_project', 'empty_task', 'visit_not_open',
-  'not_your_visit', 'not_manager', 'bad_times', 'role_change_forbidden', 'bad_request', 'invite_failed',
+  'not_your_visit', 'not_manager', 'bad_times', 'role_change_forbidden', 'bad_request', 'invite_failed', 'email_exists',
 ])
 
 function fail(error: { message?: string } | null): never {
@@ -176,8 +176,8 @@ export async function saveProject(input: ProjectInput & { id?: string; archived?
   return data as Project
 }
 
-export async function inviteUser(email: string, full_name: string, role: 'staff' | 'manager'): Promise<void> {
-  const { data, error } = await supabase.functions.invoke('invite', { body: { email, full_name, role } })
+export async function inviteUser(email: string, full_name: string, role: 'staff' | 'manager', password: string): Promise<void> {
+  const { data, error } = await supabase.functions.invoke('invite', { body: { email, full_name, role, password } })
   if (error) {
     let code = 'invite_failed'
     try {
@@ -203,6 +203,11 @@ export async function attachSelfie(visit: Visit, which: 'in' | 'out', photo: Blo
 export async function selfieUrl(path: string): Promise<string | null> {
   const { data } = await supabase.storage.from('selfies').createSignedUrl(path, 600)
   return data?.signedUrl ?? null
+}
+
+export async function changePassword(password: string): Promise<void> {
+  const { error } = await supabase.auth.updateUser({ password })
+  if (error) fail(error)
 }
 
 export async function resetDevice(userId: string): Promise<void> {

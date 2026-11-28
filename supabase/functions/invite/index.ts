@@ -1,5 +1,5 @@
-// Manager-only: invite a staff member by email. Runs server-side so the
-// service-role key never reaches the browser.
+// Manager-only: create a staff account with a starting password (no email is
+// sent). Runs server-side so the service-role key never reaches the browser.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { validateInvite } from "./validate.ts";
 
@@ -22,8 +22,6 @@ Deno.serve(async (req) => {
   const url = Deno.env.get("SUPABASE_URL")!;
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  // Links in the email go back to the site the manager invited from.
-  const appUrl = Deno.env.get("APP_URL") ?? req.headers.get("origin") ?? "https://9crscan.netlify.app";
 
   const authHeader = req.headers.get("Authorization") ?? "";
   const caller = createClient(url, anonKey, { global: { headers: { Authorization: authHeader } } });
@@ -37,11 +35,16 @@ Deno.serve(async (req) => {
   if (!invite) return json(400, { error: "bad_request" });
 
   const admin = createClient(url, serviceKey);
-  const { data, error } = await admin.auth.admin.inviteUserByEmail(invite.email, {
-    data: { full_name: invite.full_name },
-    redirectTo: `${appUrl}/set-password`,
+  const { data, error } = await admin.auth.admin.createUser({
+    email: invite.email,
+    password: invite.password,
+    email_confirm: true,
+    user_metadata: { full_name: invite.full_name },
   });
-  if (error || !data.user) return json(400, { error: "invite_failed", detail: error?.message });
+  if (error || !data.user) {
+    const exists = error?.code === "email_exists" || /already/i.test(error?.message ?? "");
+    return json(400, { error: exists ? "email_exists" : "invite_failed", detail: error?.message });
+  }
 
   const { error: roleError } = await admin
     .from("profiles")

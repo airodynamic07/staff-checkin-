@@ -11,6 +11,7 @@ export default function People() {
   const [people, setPeople] = useState<Profile[]>([])
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
+  const [password, setPassword] = useState('')
   const [role, setRole] = useState<Role>('staff')
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
@@ -27,10 +28,11 @@ export default function People() {
     setError('')
     setNotice('')
     try {
-      await inviteUser(email.trim(), name.trim(), role)
+      await inviteUser(email.trim(), name.trim(), role, password)
       setNotice(t('people.inviteSent', { email: email.trim() }))
       setEmail('')
       setName('')
+      setPassword('')
       setRole('staff')
       load()
     } catch (err) {
@@ -58,6 +60,7 @@ export default function People() {
         <div className="row" style={{ alignItems: 'flex-end' }}>
           <label style={{ flex: 2, minWidth: 200 }}>{t('people.email')}<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
           <label style={{ flex: 2, minWidth: 160 }}>{t('people.name')}<input value={name} onChange={(e) => setName(e.target.value)} required /></label>
+          <label style={{ flex: 2, minWidth: 160 }}>{t('people.password')}<input value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} autoComplete="new-password" /></label>
           <label style={{ flex: 1, minWidth: 120 }}>
             {t('people.role')}
             <select value={role} onChange={(e) => setRole(e.target.value as Role)}>

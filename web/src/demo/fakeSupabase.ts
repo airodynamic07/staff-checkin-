@@ -148,12 +148,12 @@ export class FakeSupabase implements FakeState {
       if (!this.isManager(user)) return { status: 403, body: { error: 'not_manager' } }
       const email = String(body.email ?? '').trim().toLowerCase()
       const name = String(body.full_name ?? '').trim()
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !name || !['staff', 'manager'].includes(String(body.role))) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !name || !['staff', 'manager'].includes(String(body.role)) || String(body.password ?? '').length < 8) {
         return { status: 400, body: { error: 'bad_request' } }
       }
-      if (this.users.some((u) => u.email === email)) return { status: 400, body: { error: 'invite_failed' } }
+      if (this.users.some((u) => u.email === email)) return { status: 400, body: { error: 'email_exists' } }
       const id = this.newId('u')
-      this.users.push({ id, email, password: 'password123' })
+      this.users.push({ id, email, password: String(body.password) })
       this.profiles.push({ id, full_name: name, role: body.role, language: 'th', active: true })
       return this.changed(this.ok({ user_id: id }))
     }
