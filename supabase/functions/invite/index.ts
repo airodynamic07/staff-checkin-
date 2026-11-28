@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
     email: invite.email,
     password: invite.password,
     email_confirm: true,
-    user_metadata: { full_name: invite.full_name },
+    user_metadata: { full_name: invite.full_name, must_change_password: true },
   });
   if (error || !data.user) {
     const exists = error?.code === "email_exists" || /already/i.test(error?.message ?? "");

@@ -8,16 +8,19 @@ import { getPosition } from '../../lib/geo'
 import { attachSelfie } from '../../lib/api'
 import { durationMinutes, formatDuration, formatTime } from '../../lib/time'
 import type { Lang, VisitWithProject } from '../../lib/types'
+import { useAuth } from '../../lib/auth'
+import { needsOwnPassword } from '../../lib/password'
 import { useNow } from '../../lib/useNow'
 
 export default function Home() {
   const { t, i18n } = useTranslation()
   const lang = i18n.language as Lang
   const location = useLocation()
+  const { session } = useAuth()
   const now = useNow()
   const [open, setOpen] = useState<VisitWithProject | null>(null)
   const [loading, setLoading] = useState(true)
-  const [checkingOut, setCheckingOut] = useState(false)
+  const [checkingOut, setCheckingOut] = useState(Boolean((location.state as { checkout?: boolean } | null)?.checkout))
   const [notice, setNotice] = useState<string>((location.state as { notice?: string } | null)?.notice ?? '')
   const [error, setError] = useState('')
 
@@ -39,6 +42,12 @@ export default function Home() {
 
   return (
     <div className="stack">
+      {needsOwnPassword(session?.user) && (
+        <div className="warning stack" style={{ gap: '.5rem' }}>
+          <span>🔑 {t('home.ownPassword')}</span>
+          <Link to="/settings" className="no-underline"><button className="primary">{t('home.ownPasswordButton')}</button></Link>
+        </div>
+      )}
       {notice && <p className="notice" role="status">{notice}</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {open ? (

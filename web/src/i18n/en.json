@@ -50,7 +50,9 @@
     "elapsed": "{{duration}} so far",
     "checkOut": "Check out",
     "notCheckedIn": "You are not checked in.",
-    "task": "Task"
+    "task": "Task",
+    "ownPassword": "You are still using the password your manager set. Choose your own password.",
+    "ownPasswordButton": "Set my password"
   },
   "scan": {
     "title": "Scan the project QR code",
@@ -68,7 +70,9 @@
     "checkedOut": "Checked out of {{project}}. You stayed {{duration}}.",
     "selfie": "Take a selfie (optional)",
     "selfieRetake": "Retake selfie",
-    "selfieFailed": "The selfie could not be saved. Your check-in still counts."
+    "selfieFailed": "The selfie could not be saved. Your check-in still counts.",
+    "checkedInHere": "You are checked in at {{project}}.",
+    "checkOutNoScan": "Check out without scanning"
   },
   "history": {
     "title": "My history",

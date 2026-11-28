@@ -206,7 +206,7 @@ export async function selfieUrl(path: string): Promise<string | null> {
 }
 
 export async function changePassword(password: string): Promise<void> {
-  const { error } = await supabase.auth.updateUser({ password })
+  const { error } = await supabase.auth.updateUser({ password, data: { must_change_password: false } })
   if (error) fail(error)
 }
 

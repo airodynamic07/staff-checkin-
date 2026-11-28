@@ -4,6 +4,7 @@ import { AppSettings } from '../../components/AppSettings'
 import { LanguageSwitch } from '../../components/LanguageSwitch'
 import { changePassword, updateProfile } from '../../lib/api'
 import { useAuth } from '../../lib/auth'
+import { supabase } from '../../lib/supabase'
 import { errorMessage } from '../../lib/errors'
 
 export default function Settings() {
@@ -22,6 +23,7 @@ export default function Settings() {
     }
     try {
       await changePassword(newPassword)
+      await supabase.auth.refreshSession()
       setNewPassword('')
       setPasswordMessage(t('settings.passwordSaved'))
     } catch (err) {
@@ -53,7 +55,7 @@ export default function Settings() {
         <button className="primary">{t('app.save')}</button>
         {message && <p role="status">{message}</p>}
       </form>
-      <form onSubmit={savePassword} className="stack card">
+      <form id="password" onSubmit={savePassword} className="stack card">
         <h2 style={{ margin: 0 }}>🔑 {t('settings.passwordTitle')}</h2>
         <label>
           {t('settings.newPassword')}

@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { IS_DEMO } from '../../demo'
-import { listProjects } from '../../lib/api'
-import type { Project } from '../../lib/types'
+import { getOpenVisit, listProjects } from '../../lib/api'
+import type { Project, VisitWithProject } from '../../lib/types'
 import { projectCodeFromQr } from '../../lib/qr'
 
 const READER_ID = 'qr-reader'
@@ -34,8 +34,35 @@ function DemoScan() {
   )
 }
 
+/** While checked in, offer to check out without scanning (e.g. forgot at the site). */
+function OpenVisitBanner() {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const [open, setOpen] = useState<VisitWithProject | null>(null)
+  useEffect(() => {
+    getOpenVisit().then(setOpen).catch(() => setOpen(null))
+  }, [])
+  if (!open) return null
+  return (
+    <div className="card stack" style={{ gap: '.5rem' }}>
+      <span>
+        <span className="dot" style={{ background: open.project.color }} />
+        {t('scan.checkedInHere', { project: open.project.name })}
+      </span>
+      <button className="primary" onClick={() => navigate('/', { state: { checkout: true } })}>
+        {t('scan.checkOutNoScan')}
+      </button>
+    </div>
+  )
+}
+
 export default function Scan() {
-  return IS_DEMO ? <DemoScan /> : <CameraScan />
+  return (
+    <div className="stack">
+      <OpenVisitBanner />
+      {IS_DEMO ? <DemoScan /> : <CameraScan />}
+    </div>
+  )
 }
 
 function CameraScan() {
