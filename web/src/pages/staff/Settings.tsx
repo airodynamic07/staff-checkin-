@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { AppSettings } from '../../components/AppSettings'
 import { LanguageSwitch } from '../../components/LanguageSwitch'
 import { updateProfile } from '../../lib/api'
 import { useAuth } from '../../lib/auth'
@@ -35,6 +36,7 @@ export default function Settings() {
         <button className="primary">{t('app.save')}</button>
         {message && <p role="status">{message}</p>}
       </form>
+      <AppSettings />
       <div className="row">
         <span>{t('app.language')}</span>
         <LanguageSwitch />

@@ -180,7 +180,19 @@
   },
   "settings": {
     "title": "Settings",
-    "name": "Your name"
+    "name": "Your name",
+    "app": "App",
+    "install": "Install app on this phone",
+    "installed": "Installed as an app ✓",
+    "installIphone": "iPhone: tap Share, then Add to Home Screen.",
+    "installAndroid": "If there is no install button: Chrome ⋮ menu → Install app (or Add to Home screen).",
+    "notifications": "Notifications",
+    "notifyHint": "Get a notification on this phone every time staff check in or out.",
+    "notifyOn": "Turn on notifications",
+    "notifyOff": "Turn off notifications",
+    "notifyEnabled": "Notifications are on for this phone ✓",
+    "notifyDenied": "Notifications are blocked. Allow them for this site in your browser settings, then try again.",
+    "notifyUnsupported": "This browser cannot get notifications. On iPhone, install the app to the home screen first."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
